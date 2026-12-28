@@ -14,7 +14,7 @@
 
 NSData *TransformDataWithFunction(NSData *inputData, SecTransformRef (*function)(CFTypeRef, CFErrorRef *)) {
     SecTransformRef transformRef = function(kSecBase64Encoding, NULL);
-    SecTransformSetAttribute(transformRef, kSecTransformInputAttributeName, (__bridge_retained CFTypeRef)inputData, NULL);
+    SecTransformSetAttribute(transformRef, kSecTransformInputAttributeName, (__bridge CFTypeRef)inputData, NULL);
     CFDataRef outputDataRef = SecTransformExecute(transformRef, NULL);
     CFRelease(transformRef);
     return [[NSData alloc] initWithData:(__bridge_transfer NSData *)outputDataRef];
